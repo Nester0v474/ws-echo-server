@@ -1,0 +1,16 @@
+[Unit]
+Description=WebSocket Echo Server (C++ / Boost.Beast)
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/ws-echo-server
+ExecStart=/opt/ws-echo-server/bin/ws_echo_server 9002 2
+Restart=on-failure
+RestartSec=5
+LimitNOFILE=65535
+
+[Install]
+WantedBy=multi-user.target
